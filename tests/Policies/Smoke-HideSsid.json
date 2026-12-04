@@ -1,0 +1,37 @@
+{
+  "_description": "Smoke-Default with the SSID hidden (InfoItems/NetworkInfo/ShowSsid = 0) and a one minute refresh interval, so SmokeTest.ps1 -RefreshCycles 2 finishes in about a minute and a half.",
+  "Branding": {
+    "Title": "Contoso IT",
+    "AccentColor": "#0078D4",
+    "CompanyName": "Contoso"
+  },
+  "Behavior": {
+    "ShowWelcomeScreen": 0,
+    "NotifyOnUpdates": 1,
+    "RefreshIntervalMinutes": 1,
+    "RebootWarningDays": 14
+  },
+  "Logging": {
+    "EnableEventLog": 1,
+    "EnableFileLog": 1,
+    "MinimumLevel": "Information"
+  },
+  "Footer": {
+    "Text": "Contoso Service Desk: +43 1 234 567",
+    "ShowLastSync": 1
+  },
+  "InfoItems/ComputerName": { "Position": 0 },
+  "InfoItems/OsVersion": { "Position": 1 },
+  "InfoItems/LastReboot": { "Position": 2, "UptimeDaysLimit": 14 },
+  "InfoItems/StorageUsed": { "Position": 3, "StorageLimit": 90 },
+  "InfoItems/NetworkInfo": { "Position": 4, "ShowSsid": 0 },
+  "InfoItems/SerialNumber": { "Position": 5 },
+  "InfoItems/IntuneSync": { "Position": 6 },
+  "Shortcuts/0": {
+    "Title": "Service Desk",
+    "Subtitle": "Open a ticket",
+    "ActionType": "url",
+    "Action": "https://example.com/servicedesk?device={{ComputerName}}&network={{Network}}",
+    "Position": 0
+  }
+}

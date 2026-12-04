@@ -61,6 +61,33 @@ public class TrimmedTextToolTipTests
     }
 
     [StaFact]
+    public void Centered_wrapping_label_that_fits_is_not_trimmed()
+    {
+        // The shortcut label case: a centered, wrapping TextBlock sizes to its
+        // own text. Layout rounding can arrange it a fraction of a pixel
+        // narrower than the text's natural width while it still renders on one
+        // line; that must not count as trimmed.
+        var labels = new[] { "Company Portal", "Service Desk", "Reset Password", "IT Support", "Self Service", "Remote Help" };
+        foreach (var label in labels)
+        {
+            var textBlock = new TextBlock
+            {
+                Text = label,
+                FontSize = 11,
+                FontWeight = FontWeights.SemiBold,
+                TextWrapping = TextWrapping.Wrap,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                UseLayoutRounding = true,
+            };
+            textBlock.Measure(new Size(200, double.PositiveInfinity));
+            textBlock.Arrange(new Rect(0, 0, 200, textBlock.DesiredSize.Height));
+
+            Assert.False(TrimmedTextToolTip.IsTextTrimmed(textBlock), $"'{label}' fits but was reported as trimmed.");
+        }
+    }
+
+    [StaFact]
     public void Empty_text_is_not_trimmed()
     {
         var textBlock = Layout(string.Empty, 60, TextWrapping.NoWrap);

@@ -8,7 +8,10 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d">
 
+    <!-- AutomationIds give the local FlaUI UI tests (tests/TrayLight.UITests)
+         stable handles; they have no visual or behavioral effect. -->
     <Button Style="{StaticResource TileButtonStyle}"
+            AutomationProperties.AutomationId="InfoTile"
             Command="{Binding ActivateCommand}"
             IsEnabled="{Binding IsClickable}"
             ToolTip="{Binding ValueTooltip}">
@@ -49,10 +52,12 @@
                      The title only gets its own tooltip when it is actually cut
                      off; otherwise the tile's value tooltip shows. -->
                 <TextBlock Text="{Binding Title}"
+                           AutomationProperties.AutomationId="TileTitle"
                            Style="{StaticResource LabelTextStyle}"
                            TextWrapping="Wrap"
                            h:TrimmedTextToolTip.IsEnabled="True" />
                 <TextBlock Text="{Binding Value}"
+                           AutomationProperties.AutomationId="TileValue"
                            Style="{StaticResource BodyTextStyle}"
                            FontSize="12"
                            FontWeight="SemiBold"
@@ -73,6 +78,7 @@
                          Margin="0,1,0,0"
                          Visibility="{Binding ValueSecondLine, Converter={x:Static vm:NonEmptyToVisibilityConverter.Instance}}">
                     <TextBlock Text="{Binding ValueSecondLine}"
+                               AutomationProperties.AutomationId="TileValueSecondLine"
                                Style="{StaticResource BodyTextStyle}"
                                FontSize="12"
                                FontWeight="SemiBold"

@@ -1,0 +1,40 @@
+{
+  "_description": "Standard UI test layout: the six default tiles, three URL shortcuts, footer text and last refreshed line. Key paths are relative to HKLM\\SOFTWARE\\Policies\\TrayLight; strings become REG_SZ, numbers REG_DWORD.",
+  "Branding": {
+    "Title": "IT Support"
+  },
+  "Behavior": {
+    "ShowWelcomeScreen": 0
+  },
+  "Footer": {
+    "Text": "TrayLight UI test footer",
+    "ShowLastSync": 1
+  },
+  "InfoItems/ComputerName": { "Position": 0 },
+  "InfoItems/OsVersion": { "Position": 1 },
+  "InfoItems/LastReboot": { "Position": 2 },
+  "InfoItems/StorageUsed": { "Position": 3, "StorageLimit": 90 },
+  "InfoItems/SerialNumber": { "Position": 4 },
+  "InfoItems/IntuneSync": { "Position": 5 },
+  "Shortcuts/0": {
+    "Title": "Company Portal",
+    "Subtitle": "Install apps",
+    "ActionType": "url",
+    "Action": "https://portal.manage.microsoft.com",
+    "Position": 0
+  },
+  "Shortcuts/1": {
+    "Title": "Service Desk",
+    "Subtitle": "Open a ticket",
+    "ActionType": "url",
+    "Action": "https://example.com/servicedesk",
+    "Position": 1
+  },
+  "Shortcuts/2": {
+    "Title": "Reset Password",
+    "Subtitle": "Self-service password reset",
+    "ActionType": "url",
+    "Action": "https://passwordreset.microsoftonline.com",
+    "Position": 2
+  }
+}

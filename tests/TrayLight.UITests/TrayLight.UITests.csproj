@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Local-only FlaUI UI tests. They start TrayLight.exe on the interactive
+    desktop, write HKLM\SOFTWARE\Policies\TrayLight and click the tray icon, so
+    they need an elevated shell and are skipped unless TRAYLIGHT_UI_TESTS=1.
+    CI only runs tests/TrayLight.Tests, so these never run there.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>TrayLight.UITests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FlaUI.UIA3" Version="5.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <!-- The startup hook DLL is copied next to the tests and injected into
+       TrayLight.exe to switch the UI language per test. -->
+  <ItemGroup>
+    <ProjectReference Include="..\TrayLight.TestHooks\TrayLight.TestHooks.csproj" />
+  </ItemGroup>
+
+  <!-- The app's own language tag resolver ([en]...[de]...), linked rather than
+       copied, so expected texts are resolved exactly like the app does. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\TrayLight\Services\LocalizedText.cs" Link="Shared\LocalizedText.cs" />
+  </ItemGroup>
+
+  <!-- Policy sets are shared with tests/SmokeTest.ps1. -->
+  <ItemGroup>
+    <None Include="..\Policies\*.json"
+          Link="Policies\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

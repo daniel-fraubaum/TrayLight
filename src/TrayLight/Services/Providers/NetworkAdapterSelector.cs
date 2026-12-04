@@ -2,7 +2,6 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using System.Text;
 
 namespace TrayLight.Services.Providers;
 
@@ -267,79 +266,10 @@ public static class NetworkAdapterSelector
         }
     }
 
-    /// <summary>
-    /// Reads the current SSID for the given NIC adapter GUID via the native
-    /// <c>wlanapi.dll</c> WlanQueryInterface call. Returns <c>null</c> when the
-    /// interface is not connected or the API is unavailable.
-    /// </summary>
-    [SupportedOSPlatform("windows")]
-    public static string? TryGetWifiSsid(string nicId)
-    {
-        try
-        {
-            if (!Guid.TryParse(nicId, out var guid)) return null;
-
-            if (WlanOpenHandle(2, IntPtr.Zero, out _, out var client) != 0) return null;
-            try
-            {
-                const uint OpcodeCurrentConnection = 7; // wlan_intf_opcode_current_connection
-                if (WlanQueryInterface(client, ref guid, OpcodeCurrentConnection,
-                        IntPtr.Zero, out _, out var dataPtr, out _) != 0)
-                    return null;
-                try
-                {
-                    // WLAN_CONNECTION_ATTRIBUTES layout (byte offsets):
-                    //   isState            : [0]   4 bytes
-                    //   wlanConnectionMode : [4]   4 bytes
-                    //   strProfileName     : [8]   512 bytes  (256 WCHARs)
-                    //   dot11Ssid.uSSIDLength: [520] 4 bytes
-                    //   dot11Ssid.ucSSID   : [524] 32 bytes
-                    const int SsidLengthOffset = 520;
-                    const int SsidBytesOffset  = 524;
-                    const int MaxSsidLength    = 32;
-
-                    var length = Marshal.ReadInt32(dataPtr, SsidLengthOffset);
-                    if (length <= 0 || length > MaxSsidLength) return null;
-
-                    var ssidBytes = new byte[length];
-                    Marshal.Copy(dataPtr + SsidBytesOffset, ssidBytes, 0, length);
-                    return Encoding.UTF8.GetString(ssidBytes);
-                }
-                finally
-                {
-                    WlanFreeMemory(dataPtr);
-                }
-            }
-            finally
-            {
-                WlanCloseHandle(client, IntPtr.Zero);
-            }
-        }
-        catch
-        {
-            return null;
-        }
-    }
-
     #region Native P/Invoke
     // GetBestInterface only queries the local routing table; it sends nothing.
     [DllImport("iphlpapi.dll", SetLastError = false)]
     private static extern int GetBestInterface(uint dwDestAddr, out uint pdwBestIfIndex);
-
-    [DllImport("wlanapi.dll", SetLastError = false)]
-    private static extern uint WlanOpenHandle(uint dwClientVersion, IntPtr pReserved,
-        out uint pdwNegotiatedVersion, out IntPtr phClientHandle);
-
-    [DllImport("wlanapi.dll", SetLastError = false)]
-    private static extern uint WlanCloseHandle(IntPtr hClientHandle, IntPtr pReserved);
-
-    [DllImport("wlanapi.dll", SetLastError = false)]
-    private static extern void WlanFreeMemory(IntPtr pMemory);
-
-    [DllImport("wlanapi.dll", SetLastError = false)]
-    private static extern uint WlanQueryInterface(IntPtr hClientHandle, ref Guid pInterfaceGuid,
-        uint dwOpCode, IntPtr pReserved, out uint pdwDataSize, out IntPtr ppData,
-        out uint pWlanOpcodeValueType);
     #endregion
 
     private static bool IsVirtual(AdapterInfo a) =>

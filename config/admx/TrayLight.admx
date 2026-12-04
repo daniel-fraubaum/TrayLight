@@ -164,7 +164,7 @@
             key="SOFTWARE\Policies\TrayLight\Footer">
       <parentCategory ref="Footer" />
       <supportedOn ref="traylight:SUPPORTED_TrayLight" />
-      <elements><text id="Footer_InfoText_Value" valueName="InfoText" maxLength="1023" /></elements>
+      <elements><text id="Footer_InfoText_Value" valueName="InfoText" maxLength="4000" /></elements>
     </policy>
 
     <!-- ===== Logging ===== -->
@@ -268,7 +268,7 @@
     </policy>
 
     <policy name="InfoItem_NetworkInfo" class="Machine" displayName="$(string.Pol_InfoItem_NetworkInfo)"
-            explainText="$(string.Pol_InfoItem_Help)" presentation="$(presentation.Pol_InfoItem_NetworkInfo)"
+            explainText="$(string.Pol_InfoItem_NetworkInfo_Help)" presentation="$(presentation.Pol_InfoItem_NetworkInfo)"
             key="SOFTWARE\Policies\TrayLight\InfoItems\NetworkInfo">
       <parentCategory ref="InfoItems" />
       <supportedOn ref="traylight:SUPPORTED_TrayLight" />
@@ -276,6 +276,7 @@
         <decimal id="InfoItem_NetworkInfo_Position" valueName="Position"              minValue="0" maxValue="7" />
         <text    id="InfoItem_NetworkInfo_Title"    valueName="Title" maxLength="1023" />
         <text    id="InfoItem_NetworkInfo_Icon"     valueName="Icon" maxLength="1023" />
+        <decimal id="InfoItem_NetworkInfo_ShowSsid" valueName="ShowSsid"              minValue="0" maxValue="1" />
       </elements>
     </policy>
 
@@ -325,7 +326,7 @@
         <text    id="Shortcut_1_Title"      valueName="Title" maxLength="1023" />
         <text    id="Shortcut_1_Subtitle"   valueName="Subtitle" maxLength="1023" />
         <text    id="Shortcut_1_ActionType" valueName="ActionType" maxLength="1023" />
-        <text    id="Shortcut_1_Action"     valueName="Action" maxLength="1023" />
+        <text    id="Shortcut_1_Action"     valueName="Action" maxLength="2048" />
         <text    id="Shortcut_1_Icon"       valueName="Icon" maxLength="1023" />
         <decimal id="Shortcut_1_Position"   valueName="Position" minValue="0" maxValue="5" />
       </elements>
@@ -340,7 +341,7 @@
         <text    id="Shortcut_2_Title"      valueName="Title" maxLength="1023" />
         <text    id="Shortcut_2_Subtitle"   valueName="Subtitle" maxLength="1023" />
         <text    id="Shortcut_2_ActionType" valueName="ActionType" maxLength="1023" />
-        <text    id="Shortcut_2_Action"     valueName="Action" maxLength="1023" />
+        <text    id="Shortcut_2_Action"     valueName="Action" maxLength="2048" />
         <text    id="Shortcut_2_Icon"       valueName="Icon" maxLength="1023" />
         <decimal id="Shortcut_2_Position"   valueName="Position" minValue="0" maxValue="5" />
       </elements>
@@ -355,7 +356,7 @@
         <text    id="Shortcut_3_Title"      valueName="Title" maxLength="1023" />
         <text    id="Shortcut_3_Subtitle"   valueName="Subtitle" maxLength="1023" />
         <text    id="Shortcut_3_ActionType" valueName="ActionType" maxLength="1023" />
-        <text    id="Shortcut_3_Action"     valueName="Action" maxLength="1023" />
+        <text    id="Shortcut_3_Action"     valueName="Action" maxLength="2048" />
         <text    id="Shortcut_3_Icon"       valueName="Icon" maxLength="1023" />
         <decimal id="Shortcut_3_Position"   valueName="Position" minValue="0" maxValue="5" />
       </elements>
@@ -370,7 +371,7 @@
         <text    id="Shortcut_4_Title"      valueName="Title" maxLength="1023" />
         <text    id="Shortcut_4_Subtitle"   valueName="Subtitle" maxLength="1023" />
         <text    id="Shortcut_4_ActionType" valueName="ActionType" maxLength="1023" />
-        <text    id="Shortcut_4_Action"     valueName="Action" maxLength="1023" />
+        <text    id="Shortcut_4_Action"     valueName="Action" maxLength="2048" />
         <text    id="Shortcut_4_Icon"       valueName="Icon" maxLength="1023" />
         <decimal id="Shortcut_4_Position"   valueName="Position" minValue="0" maxValue="5" />
       </elements>
@@ -385,7 +386,7 @@
         <text    id="Shortcut_5_Title"      valueName="Title" maxLength="1023" />
         <text    id="Shortcut_5_Subtitle"   valueName="Subtitle" maxLength="1023" />
         <text    id="Shortcut_5_ActionType" valueName="ActionType" maxLength="1023" />
-        <text    id="Shortcut_5_Action"     valueName="Action" maxLength="1023" />
+        <text    id="Shortcut_5_Action"     valueName="Action" maxLength="2048" />
         <text    id="Shortcut_5_Icon"       valueName="Icon" maxLength="1023" />
         <decimal id="Shortcut_5_Position"   valueName="Position" minValue="0" maxValue="5" />
       </elements>
@@ -400,7 +401,7 @@
         <text    id="Shortcut_6_Title"      valueName="Title" maxLength="1023" />
         <text    id="Shortcut_6_Subtitle"   valueName="Subtitle" maxLength="1023" />
         <text    id="Shortcut_6_ActionType" valueName="ActionType" maxLength="1023" />
-        <text    id="Shortcut_6_Action"     valueName="Action" maxLength="1023" />
+        <text    id="Shortcut_6_Action"     valueName="Action" maxLength="2048" />
         <text    id="Shortcut_6_Icon"       valueName="Icon" maxLength="1023" />
         <decimal id="Shortcut_6_Position"   valueName="Position" minValue="0" maxValue="5" />
       </elements>

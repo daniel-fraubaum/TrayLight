@@ -8,7 +8,9 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d">
 
+    <!-- AutomationIds give the local FlaUI UI tests stable handles only. -->
     <Button Style="{StaticResource TileButtonStyle}"
+            AutomationProperties.AutomationId="ShortcutButton"
             Command="{Binding ActivateCommand}"
             ToolTip="{Binding Subtitle}"
             Padding="6,10">
@@ -23,6 +25,7 @@
                  localized labels (that shortcut row then grows), ellipsized beyond.
                  The full label shows as a tooltip only when it is actually cut off. -->
             <TextBlock Text="{Binding Title}"
+                       AutomationProperties.AutomationId="ShortcutLabel"
                        Style="{StaticResource BodyTextStyle}"
                        FontSize="11"
                        FontWeight="SemiBold"

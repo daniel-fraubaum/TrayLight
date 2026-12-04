@@ -6,6 +6,7 @@ namespace TrayLight.Services.Configuration;
 /// Reads <see cref="AppConfiguration"/> values from a flat registry layout
 /// rooted at <c>HKLM\SOFTWARE\Policies\TrayLight</c>. Missing values are
 /// silently filled in from <see cref="AppConfiguration.CreateDefault"/>.
+/// Admin texts are resolved to the UI language here (see <see cref="LocalizedText"/>).
 /// </summary>
 internal static class RegistryConfigurationReader
 {
@@ -34,20 +35,20 @@ internal static class RegistryConfigurationReader
 
     private static BrandingConfig ReadBranding(IRegistryConfigurationSource s, BrandingConfig d) => new()
     {
-        Title           = s.GetString(Branding, "Title")       ?? d.Title,
+        Title           = Text(s, Branding, "Title")             ?? d.Title,
         Logo            = s.GetString(Branding, "Logo")        ?? d.Logo,
         AccentColor     = s.GetString(Branding, "AccentColor") ?? d.AccentColor,
         TrayIcon        = s.GetString(Branding, "TrayIcon")    ?? d.TrayIcon,
         TrayIconWarning = s.GetString(Branding, "TrayIconWarning") ?? d.TrayIconWarning,
-        CompanyName     = s.GetString(Branding, "CompanyName") ?? d.CompanyName,
+        CompanyName     = Text(s, Branding, "CompanyName")       ?? d.CompanyName,
         HideAttribution = s.GetInt(Branding, "HideAttribution") is { } h ? h != 0 : d.HideAttribution,
     };
 
     private static FooterConfig ReadFooter(IRegistryConfigurationSource s, FooterConfig d) => new()
     {
-        Text         = s.GetString(Footer, "Text") ?? d.Text,
+        Text         = Text(s, Footer, "Text") ?? d.Text,
         ShowLastSync = s.GetInt(Footer, "ShowLastSync") is { } b ? b != 0 : d.ShowLastSync,
-        InfoText     = s.GetString(Footer, "InfoText") ?? d.InfoText,
+        InfoText     = Text(s, Footer, "InfoText") ?? d.InfoText,
     };
 
     private static BehaviorConfig ReadBehavior(IRegistryConfigurationSource s, BehaviorConfig d) => new()
@@ -86,11 +87,12 @@ internal static class RegistryConfigurationReader
                 // Configured). Legacy "Enabled" REG_DWORD is still honored if
                 // explicitly set to 0 to preserve backward compatibility.
                 Enabled               = s.GetInt(sub, "Enabled") is { } e ? e != 0 : true,
-                Title                 = s.GetString(sub, "Title"),
+                Title                 = Text(s, sub, "Title"),
                 Icon                  = s.GetString(sub, "Icon"),
                 ShowNotificationBadge = s.GetInt(sub, "ShowNotificationBadge") is { } b ? b != 0 : null,
                 UptimeDaysLimit       = s.GetInt(sub, "UptimeDaysLimit"),
                 StorageLimit          = s.GetInt(sub, "StorageLimit"),
+                ShowSsid              = s.GetInt(sub, "ShowSsid") is { } ssid ? ssid != 0 : null,
             });
         }
         return list;
@@ -114,19 +116,27 @@ internal static class RegistryConfigurationReader
             var actionType = ParseActionType(s.GetString(sub, "ActionType"));
             list.Add(new ShortcutConfig
             {
-                Title                = s.GetString(sub, "Title")    ?? string.Empty,
-                Subtitle             = s.GetString(sub, "Subtitle") ?? string.Empty,
+                Title                = Text(s, sub, "Title")    ?? string.Empty,
+                Subtitle             = Text(s, sub, "Subtitle") ?? string.Empty,
                 Icon                 = s.GetString(sub, "Icon")     ?? string.Empty,
                 ActionType           = actionType,
-                Action               = s.GetString(sub, "Action")   ?? string.Empty,
+                Action               = Text(s, sub, "Action")   ?? string.Empty,
                 Position             = s.GetInt(sub, "Position")    ?? -1,
                 RequiresConfirmation = s.GetInt(sub, "RequiresConfirmation") is { } r && r != 0,
-                ConfirmationMessage  = s.GetString(sub, "ConfirmationMessage"),
-                SuccessMessage       = s.GetString(sub, "SuccessMessage"),
+                ConfirmationMessage  = Text(s, sub, "ConfirmationMessage"),
+                SuccessMessage       = Text(s, sub, "SuccessMessage"),
             });
         }
         return list;
     }
+
+    /// <summary>
+    /// Reads an admin-configured text and resolves its language tags
+    /// (<c>[en]...[de]...</c>) for the UI culture. Every user-visible text goes
+    /// through here, before any markup or placeholder processing.
+    /// </summary>
+    private static string? Text(IRegistryConfigurationSource s, string subPath, string valueName) =>
+        LocalizedText.Resolve(s.GetString(subPath, valueName));
 
     private static ShortcutActionType ParseActionType(string? value) =>
         Enum.TryParse<ShortcutActionType>(value, ignoreCase: true, out var t) ? t : ShortcutActionType.Unknown;

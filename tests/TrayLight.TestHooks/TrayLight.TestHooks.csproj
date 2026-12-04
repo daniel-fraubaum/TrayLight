@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Test-only .NET startup hook. Loaded into TrayLight.exe through the
+    DOTNET_STARTUP_HOOKS environment variable by tests/SmokeTest.ps1 and the
+    FlaUI UI tests, so the UI language can be switched without changing the
+    Windows display language. Never referenced by the app and never shipped
+    in the MSI.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>false</IsTestProject>
+    <RootNamespace>TrayLight.TestHooks</RootNamespace>
+    <AssemblyName>TrayLight.TestHooks</AssemblyName>
+  </PropertyGroup>
+
+</Project>

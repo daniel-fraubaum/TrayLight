@@ -34,6 +34,11 @@
     and APIPA (169.254.x.x) addresses, preferring the physical Ethernet/Wi-Fi
     adapter that owns the default gateway, so the real device IP is shown even
     on machines running Hyper-V or VMware.
+    The WiFi network name (SSID) is read from the WLAN-AutoConfig event log,
+    not from the WLAN API, so TrayLight needs no location permission and
+    never triggers the Windows 11 location icon or "using your location"
+    notification. `InfoItems\NetworkInfo\ShowSsid = 0` hides the SSID in the
+    tile, its tooltip, the `{{Network}}` placeholder and the copied system info.
 - Up to **6 configurable Quick Action shortcut buttons** (URL / App / Command),
   each with its own title, subtitle, icon and position via ADMX
 - Tile titles and shortcut labels only show their own tooltip when the text is
@@ -84,6 +89,42 @@ For the full Intune walkthrough see [`docs/INTUNE-DEPLOYMENT.md`](docs/INTUNE-DE
 > the auto-detected UI language. So for a language that isn't built in, set the
 > text in your language via Intune Settings Catalog — no code change required.
 > See [Localization](#localization) for the full priority order.
+
+### Multi-language texts
+
+Every admin text can carry several languages in one value. Start each
+language with a tag, `[xx]` or `[xx-YY]`:
+
+```
+[en]IT Support[de]IT-Support[nl]ICT-ondersteuning
+```
+
+TrayLight shows the segment for the Windows display language: the exact
+culture (`de-AT`) first, then the language (`de`), then English (`en`), then
+the first entry. A value without tags works exactly as before.
+
+This works for Branding `Title` and `CompanyName`, Footer `Text` and
+`InfoText`, tile `Title` overrides and shortcut `Title`, `Subtitle` and
+`Action`. InfoText markup and `{{Placeholders}}` work inside every language.
+A full example:
+
+```
+Branding\Title         [en]IT Support[de]IT-Support[nl]ICT-ondersteuning
+Branding\CompanyName   [en]Contoso Ltd.[de]Contoso GmbH[nl]Contoso B.V.
+Footer\Text            [en]Service desk: +43 1 234 567[de]Servicedesk: +43 1 234 567
+Footer\InfoText        [en]*Office Hours* | Mon-Fri 8-17 || *Hotline* | +43 1 234 567[de]*Bürozeiten* | Mo-Fr 8-17 || *Hotline* | +43 1 234 567
+InfoItems\ComputerName\Title   [en]Device[de]Gerät[nl]Apparaat
+Shortcuts\0\Title      [en]Service Desk[de]Servicedesk[nl]Helpdesk
+Shortcuts\0\Subtitle   [en]Open a ticket[de]Ticket erstellen[nl]Ticket aanmaken
+Shortcuts\0\Action     [en]mailto:it@example.com?subject=Help - {{ComputerName}}[de]mailto:it@example.com?subject=Hilfe - {{ComputerName}}
+```
+
+On a German device this shows "IT-Support", on Austrian German (`de-AT`)
+also "IT-Support", on French "IT Support" (no `[fr]`, so English). Tags are
+only recognized when the value starts with one and they name a real culture,
+so normal brackets like `[1]` or `[Info]` stay text. See
+[INTUNE-DEPLOYMENT.md](docs/INTUNE-DEPLOYMENT.md#3e-multi-language-texts)
+for all rules.
 
 ### Customer logo
 
@@ -155,6 +196,17 @@ dotnet build src/TrayLight.Installer/TrayLight.Installer.wixproj -c Release
 
 > CI/CD on GitHub Actions builds the MSI automatically on every tagged
 > release (`v*`) and attaches `TrayLight-vX.Y.Z.msi` to the GitHub Release.
+
+**Run the tests**
+
+```pwsh
+dotnet test tests/TrayLight.Tests/TrayLight.Tests.csproj -p:Platform=x64
+```
+
+For a full local check there is also a smoke test script (installs the MSI,
+applies policies, checks the event log) and a set of FlaUI UI tests for the
+popup. Both change machine state and run only on request, never in CI. See
+[tests/README.md](tests/README.md).
 
 **Installation**
 
@@ -237,7 +289,7 @@ the right one from the Windows display language.
 `en.json` to `it.json`, translate the values, place it in
 `C:\Program Files\TrayLight\Languages\`, and restart TrayLight. That's it. This
 is fully deployable at scale via a script or an **Intune Win32 app** (see
-[INTUNE-DEPLOYMENT.md](docs/INTUNE-DEPLOYMENT.md#3e-deploying-custom-language-files)).
+[INTUNE-DEPLOYMENT.md](docs/INTUNE-DEPLOYMENT.md#3f-deploying-custom-language-files)).
 Only keys you translate need to be present; anything omitted falls back to
 English.
 

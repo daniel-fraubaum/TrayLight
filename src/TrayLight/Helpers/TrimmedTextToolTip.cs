@@ -117,7 +117,11 @@ public static class TrimmedTextToolTip
         if (textBlock.TextWrapping == TextWrapping.NoWrap)
             return formatted.Width > width + Tolerance;
 
-        formatted.MaxTextWidth = Math.Max(1, width);
+        // Same slack on the wrapping width: a TextBlock that sizes to its own
+        // text (centered shortcut label) can be arranged a fraction of a pixel
+        // narrower than the text by layout rounding while still rendering on
+        // one line. Without the slack the re-measure wraps and reports a trim.
+        formatted.MaxTextWidth = Math.Max(1, width + Tolerance);
         if (formatted.Height > height + Tolerance)
             return true;
 

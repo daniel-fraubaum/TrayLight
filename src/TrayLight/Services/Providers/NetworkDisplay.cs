@@ -22,60 +22,70 @@ public static class NetworkDisplay
     /// <summary>
     /// Queries live adapters, picks the routing-active one and formats the
     /// display + tooltip. Returns an offline summary when nothing has a usable
-    /// non-APIPA IPv4.
+    /// non-APIPA IPv4. <paramref name="showSsid"/> is the ShowSsid policy.
     /// </summary>
     [SupportedOSPlatform("windows")]
-    public static Summary Describe()
+    public static Summary Describe(bool showSsid)
     {
         var adapters = NetworkAdapterSelector.EnumerateLiveAdapters();
         var routeIndex = NetworkAdapterSelector.GetRouteInterfaceIndex();
         var active = NetworkAdapterSelector.DescribeActiveAdapters(adapters, routeIndex);
+        return Build(active, showSsid, WifiSsidReader.TryGetSsid);
+    }
 
+    /// <summary>
+    /// Formats the summary for already classified adapters. The SSID is looked
+    /// up only when ShowSsid allows it and the routing-active adapter is
+    /// wireless: one event log read per refresh at most, none otherwise.
+    /// <paramref name="ssidResolver"/> maps an adapter GUID to its SSID.
+    /// </summary>
+    public static Summary Build(
+        IReadOnlyList<NetworkAdapterSelector.ActiveAdapter> active,
+        bool showSsid,
+        Func<string, string?> ssidResolver)
+    {
         if (active.Count == 0)
             return new Summary(false, NetworkAdapterSelector.ConnectionKind.Ethernet,
                 string.Empty, string.Empty, string.Empty);
 
         var primary = active[0];
+        var ssid = showSsid && primary.IsActive && primary.Kind == NetworkAdapterSelector.ConnectionKind.WiFi
+            ? ssidResolver(primary.Adapter.Id)
+            : null;
+
         return new Summary(
             Online: true,
             Kind: primary.Kind,
-            Label: Label(primary, includeSsid: true),
+            Label: Label(primary, ssid),
             IPv4: primary.IPv4,
-            Tooltip: BuildTooltip(active));
+            Tooltip: BuildTooltip(active, ssid));
     }
 
     /// <summary>
     /// One line per active adapter ("WiFi CorpNet: 10.0.0.4 (active)"), the
     /// routing-active one first and flagged with the localized "(active)" marker.
-    /// Wireless entries include the SSID. <paramref name="ssidResolver"/> is a
-    /// test seam; production uses the native lookup.
+    /// <paramref name="activeSsid"/> is appended to the routing-active entry
+    /// when it is wireless; other wireless entries show "WiFi" only.
     /// </summary>
     public static string BuildTooltip(
         IReadOnlyList<NetworkAdapterSelector.ActiveAdapter> active,
-        Func<string, string?>? ssidResolver = null) =>
+        string? activeSsid = null) =>
         string.Join("\n", active.Select(a =>
         {
-            var line = $"{Label(a, includeSsid: true, ssidResolver)}: {a.IPv4}";
+            var line = $"{Label(a, a.IsActive ? activeSsid : null)}: {a.IPv4}";
             return a.IsActive ? $"{line} ({Strings.NetworkActiveMarker})" : line;
         }));
 
     /// <summary>
-    /// Localized medium label: "VPN", "WiFi {SSID}" (SSID only when
-    /// <paramref name="includeSsid"/>) or "Ethernet".
+    /// Localized medium label: "VPN", "WiFi {SSID}" (plain "WiFi" when
+    /// <paramref name="ssid"/> is empty) or "Ethernet".
     /// </summary>
-    public static string Label(
-        NetworkAdapterSelector.ActiveAdapter a,
-        bool includeSsid,
-        Func<string, string?>? ssidResolver = null) => a.Kind switch
+    public static string Label(NetworkAdapterSelector.ActiveAdapter a, string? ssid) => a.Kind switch
     {
         NetworkAdapterSelector.ConnectionKind.Vpn  => Strings.NetworkVpn,
-        NetworkAdapterSelector.ConnectionKind.WiFi => includeSsid ? WifiLabel(a.Adapter.Id, ssidResolver) : Strings.NetworkWifi,
+        NetworkAdapterSelector.ConnectionKind.WiFi => string.IsNullOrEmpty(ssid)
+            ? Strings.NetworkWifi
+            : $"{Strings.NetworkWifi} {ssid}",
         _                                          => Strings.NetworkEthernet,
     };
-
-    private static string WifiLabel(string nicId, Func<string, string?>? ssidResolver)
-    {
-        var ssid = (ssidResolver ?? NetworkAdapterSelector.TryGetWifiSsid)(nicId);
-        return string.IsNullOrEmpty(ssid) ? Strings.NetworkWifi : $"{Strings.NetworkWifi} {ssid}";
-    }
 }

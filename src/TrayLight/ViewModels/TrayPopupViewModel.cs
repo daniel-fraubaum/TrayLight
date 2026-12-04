@@ -12,6 +12,7 @@ using TrayLight.Services;
 using TrayLight.Services.Actions;
 using TrayLight.Services.Badges;
 using TrayLight.Services.Logging;
+using TrayLight.Services.Providers;
 
 namespace TrayLight.ViewModels;
 
@@ -293,7 +294,7 @@ public partial class TrayPopupViewModel : ObservableObject, IDisposable
                 break;
 
             case InfoItemType.NetworkInfo:
-                var net = GetNetworkSummary();
+                var net = GetNetworkSummary(SsidPolicy.IsEnabled(cfg));
                 vm.Value = net.Name;
                 // IPv4 goes on its own auto-shrinking second line so a full
                 // 15-char address (255.255.255.255) is never truncated.
@@ -1016,7 +1017,7 @@ public partial class TrayPopupViewModel : ObservableObject, IDisposable
     private static string StripMicrosoft(string s) =>
         s.StartsWith("Microsoft ", StringComparison.OrdinalIgnoreCase) ? s["Microsoft ".Length..] : s;
 
-    private static (string Name, string IPv4, string Tooltip, bool Online) GetNetworkSummary()
+    private static (string Name, string IPv4, string Tooltip, bool Online) GetNetworkSummary(bool showSsid)
     {
         try
         {
@@ -1024,7 +1025,7 @@ public partial class TrayPopupViewModel : ObservableObject, IDisposable
             // actually use to reach the internet (VPN IP on a full tunnel, the
             // routed link on a split tunnel) and lists every active adapter in
             // the tooltip - see NetworkAdapterSelector / NetworkDisplay.
-            var summary = TrayLight.Services.Providers.NetworkDisplay.Describe();
+            var summary = NetworkDisplay.Describe(showSsid);
 
             if (!summary.Online)
                 return (Strings.StatusOffline, string.Empty, Strings.TooltipNoNetworkConnection, false);

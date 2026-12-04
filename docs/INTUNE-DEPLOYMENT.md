@@ -106,6 +106,13 @@ template is shipped with each release (and lives in
 1. Go to **Devices ▸ Configuration ▸ Import ADMX** and upload:
    - `TrayLight.admx`
    - `TrayLight.adml` (the `en-US` localization)
+
+   Updating from 2.1.x: version 2.2.0 adds the `ShowSsid` field to the
+   network tile policy, raises the Info text limit to 4000 and the shortcut
+   Action limit to 2048 characters for multi-language values, and explains
+   the language tags in the help texts. To get these, import the new files
+   as described in [Updating the imported template](#updating-the-imported-template).
+   Existing profiles keep working with the old template.
 2. Create a new **Imported Administrative templates** profile. The
    template exposes the full configuration surface:
 
@@ -123,7 +130,17 @@ template is shipped with each release (and lives in
      Position (0–7), Title override and Icon (Segoe Fluent Icons code).
      Only `LastReboot` and `StorageUsed` can raise warnings, so
      `ShowNotificationBadge` is exposed on those two tiles. `StorageUsed`
-     adds a `StorageLimit` (% threshold) field.
+     adds a `StorageLimit` (% threshold) field. `NetworkInfo` adds
+     `ShowSsid` (0/1, default 1).
+
+     **WiFi name and location privacy:** the `NetworkInfo` tile reads the
+     WiFi network name (SSID) from the `WLAN-AutoConfig` event log, which
+     standard users can read. TrayLight does not use the WLAN API, so it
+     needs no location permission and Windows 11 24H2 and later show no
+     location icon or "TrayLight is using your location" notification. Set
+     `ShowSsid` to 0 to show just "WiFi"; the SSID is then also left out of
+     the tooltip, the `{{Network}}` placeholder and the copied system info.
+     If the log can't be read, the tile shows "WiFi" without a name.
 
      **Warning precedence:** *Behavior > Show notification badges*
      (`NotifyOnUpdates`) is the master switch. Set to Disabled, no tile
@@ -155,6 +172,55 @@ template is shipped with each release (and lives in
 > German or French, simply set all visible strings (tile titles, header/branding
 > title, shortcut labels, footer and info text) to that language via the Intune
 > Settings Catalog — no code change, PR or new release required.
+>
+> **Several languages in one profile.** Language tags put every language into
+> one value, for example `[en]IT Support[de]IT-Support`. See
+> [3e. Multi-language texts](#3e-multi-language-texts).
+
+#### Updating the imported template
+
+Intune has no update button for imported ADMX files. It identifies a template
+by the namespace inside the ADMX (`TrayLight.Policies`), not by the file name.
+While the old template is imported, Intune rejects a second upload with the
+same namespace, even under a different file name. There are two ways to get a
+new version in.
+
+**Recommended: versioned namespace.** Import the new version next to the old
+one under its own namespace and move the settings over in your existing
+profile. The profile keeps its ID, assignments and reporting, and devices keep
+their settings the whole time. The full guide and the script are in
+[Update an imported ADMX](https://github.com/daniel-fraubaum/Intune/tree/main/ADMX/UpdateImportedADMX).
+In short:
+
+1. Create a versioned copy of the new files:
+
+   ```powershell
+   .\Set-AdmxNamespaceVersion.ps1 -AdmxPath .\TrayLight.admx -AdmlPath .\en-US\TrayLight.adml -Version 2
+   ```
+
+   The namespace becomes `TrayLight.Policies.v2` and every policy name gets
+   ` (v2)`. Nothing else in the files changes.
+2. Import `TrayLight_v2.admx` and `TrayLight_v2.adml` under
+   **Import ADMX** and wait for **Available**.
+3. In your profile, set every `(v2)` setting to the same value as the old
+   one and save. Then set the old settings to **Not configured** and save
+   again. Sync a test device and check `HKLM\SOFTWARE\Policies\TrayLight`.
+4. Once no profile uses the old template, delete it under **Import ADMX**.
+
+Both versions write the same registry values, so TrayLight sees no
+difference. Never configure different values in the old and the new version
+at the same time. Keep at most two versions of the template in the tenant: a
+third copy fails to upload, so delete the old one before the next update
+(`-Version 3`).
+
+**Lab alternative: delete and re-import.** Delete every profile that uses
+the template, delete the template, import the new files and rebuild the
+profiles. The rebuilt profiles get new IDs, and devices can lose their
+TrayLight settings until the new profile arrives. This is only worth it in a
+test tenant or for a single small profile.
+[`tests/Update-IntuneAdmx.ps1`](../tests/Update-IntuneAdmx.ps1) does it
+through Microsoft Graph, with a backup of all values and assignments and a
+restore option (see [tests/README.md](../tests/README.md#intune-admx-update)).
 
 ### 3b. Info text block
 
@@ -192,7 +258,8 @@ Renders as:
 > **Emergency outside office hours:**
 > Only incidents critical to production
 
-Maximum length is 1023 characters (Intune's ADMX text-field limit). The block is scrollable above ~120 px,
+Maximum length is 4000 characters, enough for several languages (see
+[3e. Multi-language texts](#3e-multi-language-texts)). The block is scrollable above ~120 px,
 so very long text won't push the popup off-screen.
 
 ### 3c. Customer logo
@@ -235,7 +302,7 @@ replaces with **live device values at the moment the button is clicked**
 | `{{Storage}}`      | Storage usage (e.g. `66% used`)                        |
 | `{{SerialNumber}}` | Hardware serial number                                 |
 | `{{IntuneSync}}`   | Last Intune sync (e.g. `13m ago` or `Not enrolled`)    |
-| `{{Network}}`      | Network type + IP (e.g. `Ethernet 192.168.199.52`)     |
+| `{{Network}}`      | Network type, SSID on WiFi and IP (e.g. `WiFi Contoso - 10.0.0.4`). No SSID when `ShowSsid` is 0 |
 | `{{UserName}}`     | Current logged-in user                                 |
 | `{{DomainName}}`   | AD domain or workgroup name                            |
 
@@ -251,7 +318,73 @@ slot with ActionType `url`):
 mailto:it@example.com?subject=Support - {{ComputerName}}&body=Device: {{ComputerName}}%0AOS: {{OsVersion}}%0ASerial: {{SerialNumber}}%0AIntune Sync: {{IntuneSync}}
 ```
 
-### 3e. Deploying custom language files
+### 3e. Multi-language texts
+
+All texts you set through ADMX can hold several languages in one value, so
+one profile serves devices in different display languages. Start each
+language with a tag:
+
+```
+[en]IT Support[de]IT-Support[nl]ICT-ondersteuning
+```
+
+**Where it works:** Branding *Title* and *Company name*, Footer *Text* and
+*Info text*, the *Title* of every information tile and the *Title*,
+*Subtitle* and *Action* of every shortcut slot. Registry-only shortcut values
+`ConfirmationMessage` and `SuccessMessage` support it too.
+
+**Which text is shown:** TrayLight picks the segment for the Windows display
+language in this order:
+
+1. the exact culture, e.g. `[de-AT]` on Austrian German
+2. the language, e.g. `[de]` on Austrian or Swiss German
+3. English, `[en]` (or `[en-US]`, `[en-GB]`, ...)
+4. the first entry
+
+A sibling region is never used: `zh-TW` does not take `[zh-CN]`. Empty
+segments are skipped.
+
+**Rules:**
+
+- A tag is `[xx]` or `[xx-YY]` with a real culture code (`de`, `nl`,
+  `de-AT`, `zh-CN`). Language in lower case, region in upper case.
+- A value is multi-language only when it starts with a tag. A value without
+  tags works exactly as before, so existing profiles need no change.
+- Ordinary brackets stay text, e.g. `Storage [C:]`, `[1] First step`,
+  `[Info]`. Inside a multi-language value, a culture tag such as `[it]`
+  always starts a new language, so avoid those as plain text there.
+- Tags are resolved first. The info text markup (`*bold*`, `|`, `||`) and
+  `{{Placeholder}}` tokens then work inside each language.
+- Field limits in the ADMX template: Info text 4000 characters, shortcut
+  Action 2048, all other texts 1023.
+
+**Full example:**
+
+| Policy field | Value |
+| --- | --- |
+| Branding, Application title | `[en]IT Support[de]IT-Support[nl]ICT-ondersteuning` |
+| Branding, Company name | `[en]Contoso Ltd.[de]Contoso GmbH[nl]Contoso B.V.` |
+| Footer, Footer text | `[en]Service desk: +43 1 234 567[de]Servicedesk: +43 1 234 567` |
+| Tile: Computer name, Title | `[en]Device[de]Gerät[nl]Apparaat` |
+| Shortcut slot 1, Title | `[en]Service Desk[de]Servicedesk[nl]Helpdesk` |
+| Shortcut slot 1, Subtitle | `[en]Open a ticket[de]Ticket erstellen[nl]Ticket aanmaken` |
+| Shortcut slot 1, Action | `[en]https://help.contoso.com/en?device={{ComputerName}}[de]https://help.contoso.com/de?device={{ComputerName}}` |
+
+Info text with markup in every language:
+
+```
+[en]*Office Hours* | Mon-Fri 8-17 || *Hotline* | +43 1 234 567[de]*Bürozeiten* | Mo-Fr 8-17 || *Hotline* | +43 1 234 567[nl]*Kantooruren* | ma-vr 8-17 || *Hotline* | +43 1 234 567
+```
+
+| Windows display language | Application title shown |
+| --- | --- |
+| English (en-US) | IT Support |
+| German (de-DE) | IT-Support |
+| Austrian German (de-AT) | IT-Support (language fallback) |
+| Dutch (nl-NL) | ICT-ondersteuning |
+| French (fr-FR) | IT Support (English fallback) |
+
+### 3f. Deploying custom language files
 
 TrayLight loads its UI translations from plain JSON files in
 `C:\Program Files\TrayLight\Languages\`. English (`en.json`), German (`de.json`),

@@ -22,3 +22,6 @@ TestResults/
 
 # Local build/test artifacts
 TrayLight-*.zip
+
+# Intune profile backups written by tests/Update-IntuneAdmx.ps1 (tenant data)
+tests/IntuneBackup/

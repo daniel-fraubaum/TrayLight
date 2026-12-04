@@ -118,8 +118,9 @@ public class NetworkInfoProviderTests
                     Id: "", InterfaceIndex: 6),
                 "192.168.1.50", NetworkAdapterSelector.ConnectionKind.Ethernet, IsActive: false);
 
-            // Inject the SSID resolver so the test doesn't depend on live Wi-Fi.
-            var tooltip = NetworkDisplay.BuildTooltip(new[] { wifi, eth }, ssidResolver: _ => "CorpNet");
+            // The SSID of the routing-active Wi-Fi is passed in (looked up once
+            // per refresh), so the test doesn't depend on live Wi-Fi.
+            var tooltip = NetworkDisplay.BuildTooltip(new[] { wifi, eth }, activeSsid: "CorpNet");
 
             Assert.Equal(
                 "WiFi CorpNet: 10.0.0.4 (active)\nEthernet: 192.168.1.50",

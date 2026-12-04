@@ -1,0 +1,13 @@
+{
+  "_description": "Long German admin-defined tile titles that must wrap onto a second line without trimming and without a tile scrollbar. Run with the de-DE UI culture.",
+  "Behavior": {
+    "ShowWelcomeScreen": 0
+  },
+  "InfoItems/ComputerName": { "Position": 0, "Title": "Name des Arbeitsplatzrechners" },
+  "InfoItems/OsVersion": { "Position": 1 },
+  "InfoItems/LastReboot": { "Position": 2 },
+  "InfoItems/StorageUsed": { "Position": 3, "Title": "Freier Speicherplatz auf Laufwerk C" },
+  "InfoItems/NetworkInfo": { "Position": 4 },
+  "InfoItems/SerialNumber": { "Position": 5 },
+  "InfoItems/IntuneSync": { "Position": 6, "Title": "Letzte Intune-Synchronisierung" }
+}

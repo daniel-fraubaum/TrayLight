@@ -1,0 +1,16 @@
+{
+  "_description": "Seven tiles (every tile type) to check the 2-column grid with an odd last row. No shortcuts configured, so the default IT Support shortcut is shown.",
+  "Behavior": {
+    "ShowWelcomeScreen": 0
+  },
+  "Footer": {
+    "ShowLastSync": 1
+  },
+  "InfoItems/ComputerName": { "Position": 0 },
+  "InfoItems/OsVersion": { "Position": 1 },
+  "InfoItems/LastReboot": { "Position": 2 },
+  "InfoItems/StorageUsed": { "Position": 3 },
+  "InfoItems/NetworkInfo": { "Position": 4 },
+  "InfoItems/SerialNumber": { "Position": 5 },
+  "InfoItems/IntuneSync": { "Position": 6 }
+}

@@ -1,0 +1,37 @@
+{
+  "_description": "Multi-language admin texts (#30) for SmokeTest.ps1 and the UI tests. Every admin text uses language tags; LastReboot has no English entry (first-entry fallback), StorageUsed and one shortcut title are untagged with normal brackets (unchanged), the shortcut action has a placeholder inside each language.",
+  "Branding": {
+    "Title": "[en]IT Support[de]IT-Support[nl]ICT-ondersteuning",
+    "CompanyName": "[en]Contoso Ltd.[de]Contoso GmbH[nl]Contoso B.V."
+  },
+  "Behavior": {
+    "ShowWelcomeScreen": 0
+  },
+  "Logging": {
+    "EnableEventLog": 1,
+    "MinimumLevel": "Information"
+  },
+  "Footer": {
+    "Text": "[en]Call the service desk: +43 1 234 567[de]Servicedesk anrufen: +43 1 234 567[nl]Bel de servicedesk: +43 1 234 567",
+    "ShowLastSync": 1,
+    "InfoText": "[en]*Office Hours* | Mon-Fri 8-17 || *Hotline* | +43 1 234 567[de]*Bürozeiten* | Mo-Fr 8-17 || *Hotline* | +43 1 234 567[nl]*Kantooruren* | ma-vr 8-17 || *Hotline* | +43 1 234 567"
+  },
+  "InfoItems/ComputerName": { "Position": 0, "Title": "[en]Device[de]Gerät[nl]Apparaat" },
+  "InfoItems/OsVersion": { "Position": 1 },
+  "InfoItems/LastReboot": { "Position": 2, "Title": "[de]Letzter Neustart[nl]Laatste herstart" },
+  "InfoItems/StorageUsed": { "Position": 3, "Title": "Storage [C:]" },
+  "Shortcuts/0": {
+    "Title": "[en]Service Desk[de]Servicedesk[nl]Helpdesk",
+    "Subtitle": "[en]Open a ticket[de]Ticket erstellen[nl]Ticket aanmaken",
+    "ActionType": "url",
+    "Action": "[en]https://example.com/en/ticket?device={{ComputerName}}[de]https://example.com/de/ticket?device={{ComputerName}}[nl]https://example.com/nl/ticket?device={{ComputerName}}",
+    "Position": 0
+  },
+  "Shortcuts/1": {
+    "Title": "Wiki [IT]",
+    "Subtitle": "[en]Knowledge base[de]Wissensdatenbank[nl]Kennisbank",
+    "ActionType": "url",
+    "Action": "https://example.com/wiki",
+    "Position": 1
+  }
+}

@@ -88,6 +88,7 @@
 
                 <TextBlock Grid.Column="0"
                            Text="{Binding Title}"
+                           AutomationProperties.AutomationId="PopupTitle"
                            Style="{StaticResource HeaderTitleStyle}"
                            HorizontalAlignment="Left"
                            VerticalAlignment="Center" />
@@ -156,6 +157,7 @@
                         Background="{DynamicResource BorderBrushSubtle}"
                         Margin="0,4,0,10" />
                 <TextBlock Text="{x:Static res:Strings.QuickActions}"
+                           AutomationProperties.AutomationId="QuickActionsLabel"
                            Style="{StaticResource LabelTextStyle}"
                            FontWeight="SemiBold"
                            Margin="2,0,0,8" />
@@ -188,7 +190,8 @@
                 <ScrollViewer MaxHeight="120"
                               VerticalScrollBarVisibility="Auto"
                               HorizontalScrollBarVisibility="Disabled">
-                    <ItemsControl ItemsSource="{Binding InfoTextLines}">
+                    <ItemsControl ItemsSource="{Binding InfoTextLines}"
+                                  AutomationProperties.AutomationId="InfoText">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <!-- Blank line: 6 px spacer. Real line: TextBlock with Runs. -->
@@ -205,6 +208,7 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding Text}"
+                                                           AutomationProperties.AutomationId="InfoTextRun"
                                                            FontFamily="{StaticResource UiFontFamily}"
                                                            FontSize="12"
                                                            Foreground="{DynamicResource TextPrimaryBrush}"
@@ -237,6 +241,7 @@
                  is reserved. -->
             <TextBlock Grid.Row="5"
                        Text="{Binding FooterText}"
+                       AutomationProperties.AutomationId="FooterText"
                        Style="{StaticResource FooterTextStyle}"
                        HorizontalAlignment="Left"
                        Margin="0,8,0,0"
@@ -252,12 +257,14 @@
 
                 <TextBlock Grid.Column="0"
                            Text="{Binding LastSyncDisplay}"
+                           AutomationProperties.AutomationId="LastRefreshed"
                            Style="{StaticResource FooterTextStyle}"
                            HorizontalAlignment="Left"
                            VerticalAlignment="Center"
                            Visibility="{Binding ShowLastSync, Converter={x:Static vm:BoolToVisibilityConverter.Instance}}" />
 
                 <TextBlock Grid.Column="1"
+                           AutomationProperties.AutomationId="PoweredBy"
                            Style="{StaticResource PoweredByStyle}"
                            VerticalAlignment="Center"
                            Visibility="{Binding ShowAttribution, Converter={x:Static vm:BoolToVisibilityConverter.Instance}}">

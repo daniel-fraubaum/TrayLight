@@ -45,4 +45,8 @@ public class InfoItemConfig
     /// <summary>Warning threshold as a percentage (0-100).</summary>
     [JsonPropertyName("storageLimit")]
     public int? StorageLimit { get; set; }
+
+    /// <summary>NetworkInfo only: show the Wi-Fi SSID (not set = shown).</summary>
+    [JsonPropertyName("showSsid")]
+    public bool? ShowSsid { get; set; }
 }

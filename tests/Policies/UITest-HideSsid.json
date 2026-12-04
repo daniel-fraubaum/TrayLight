@@ -1,0 +1,11 @@
+{
+  "_description": "Network tile with the SSID hidden (InfoItems/NetworkInfo/ShowSsid = 0). The tile value and every tooltip line must show the plain medium label (WiFi, Ethernet, VPN) without a network name.",
+  "Branding": {
+    "Title": "IT Support"
+  },
+  "Behavior": {
+    "ShowWelcomeScreen": 0
+  },
+  "InfoItems/ComputerName": { "Position": 0 },
+  "InfoItems/NetworkInfo": { "Position": 1, "ShowSsid": 0 }
+}

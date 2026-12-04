@@ -8,6 +8,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrayLight.Tests", "tests\Tr
 EndProject
 Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "TrayLight.Installer", "src\TrayLight.Installer\TrayLight.Installer.wixproj", "{8A0E1E2C-4444-4A1A-9A44-444444444444}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrayLight.TestHooks", "tests\TrayLight.TestHooks\TrayLight.TestHooks.csproj", "{8A0E1E2C-5555-4A1A-9A55-555555555555}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrayLight.UITests", "tests\TrayLight.UITests\TrayLight.UITests.csproj", "{8A0E1E2C-6666-4A1A-9A66-666666666666}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -26,6 +30,14 @@ Global
 		{8A0E1E2C-4444-4A1A-9A44-444444444444}.Debug|x64.Build.0 = Debug|x64
 		{8A0E1E2C-4444-4A1A-9A44-444444444444}.Release|x64.ActiveCfg = Release|x64
 		{8A0E1E2C-4444-4A1A-9A44-444444444444}.Release|x64.Build.0 = Release|x64
+		{8A0E1E2C-5555-4A1A-9A55-555555555555}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8A0E1E2C-5555-4A1A-9A55-555555555555}.Debug|x64.Build.0 = Debug|Any CPU
+		{8A0E1E2C-5555-4A1A-9A55-555555555555}.Release|x64.ActiveCfg = Release|Any CPU
+		{8A0E1E2C-5555-4A1A-9A55-555555555555}.Release|x64.Build.0 = Release|Any CPU
+		{8A0E1E2C-6666-4A1A-9A66-666666666666}.Debug|x64.ActiveCfg = Debug|x64
+		{8A0E1E2C-6666-4A1A-9A66-666666666666}.Debug|x64.Build.0 = Debug|x64
+		{8A0E1E2C-6666-4A1A-9A66-666666666666}.Release|x64.ActiveCfg = Release|x64
+		{8A0E1E2C-6666-4A1A-9A66-666666666666}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

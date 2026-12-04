@@ -18,10 +18,12 @@ namespace TrayLight.Services;
 public sealed class SystemInfoDumpService : ISystemInfoDumpService
 {
     private readonly ISystemInfoService _system;
+    private readonly IConfigurationService? _config;
 
-    public SystemInfoDumpService(ISystemInfoService system)
+    public SystemInfoDumpService(ISystemInfoService system, IConfigurationService? config = null)
     {
         _system = system;
+        _config = config;
     }
 
     public string BuildDump()
@@ -89,7 +91,7 @@ public sealed class SystemInfoDumpService : ISystemInfoDumpService
 
         // ----- Network -------------------------------------------------------
         sb.AppendLine("[Network adapters]");
-        AppendNetwork(sb);
+        AppendNetwork(sb, SsidPolicy.IsEnabled(_config?.Current));
 
         return sb.ToString();
     }
@@ -169,7 +171,7 @@ public sealed class SystemInfoDumpService : ISystemInfoDumpService
         "Filter", "QoS Packet Scheduler", "LightWeight", "LWF", "Npcap", "Loopback",
     };
 
-    private static void AppendNetwork(StringBuilder sb)
+    private static void AppendNetwork(StringBuilder sb, bool showSsid)
     {
         NetworkInterface[] nics;
         try { nics = NetworkInterface.GetAllNetworkInterfaces(); }
@@ -212,14 +214,23 @@ public sealed class SystemInfoDumpService : ISystemInfoDumpService
             sb.AppendLine($"    MAC:     {mac}");
             sb.AppendLine($"    IP(s):   {string.Join(", ", ips)}");
             if (nic.NetworkInterfaceType == NetworkInterfaceType.Wireless80211)
-            {
-                var ssid = NetworkAdapterSelector.TryGetWifiSsid(nic.Id);
-                if (!string.IsNullOrEmpty(ssid))
-                    sb.AppendLine($"    SSID:    {ssid}");
-            }
+                AppendSsid(sb, nic.Id, showSsid, WifiSsidReader.TryGetSsid);
             any = true;
         }
 
         if (!any) sb.AppendLine("  (no active network adapters)");
+    }
+
+    /// <summary>
+    /// Adds the SSID line for a wireless adapter. With ShowSsid = 0 the SSID is
+    /// neither looked up nor printed. The dump is built on demand (About
+    /// dialog), so every connected wireless adapter is looked up here.
+    /// </summary>
+    internal static void AppendSsid(StringBuilder sb, string nicId, bool showSsid, Func<string, string?> ssidResolver)
+    {
+        if (!showSsid) return;
+        var ssid = ssidResolver(nicId);
+        if (!string.IsNullOrEmpty(ssid))
+            sb.AppendLine($"    SSID:    {ssid}");
     }
 }
