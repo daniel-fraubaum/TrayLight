@@ -6,11 +6,19 @@
     <Platform>x64</Platform>
     <!-- ProductVersion can be overridden by CI: dotnet build -p:ProductVersion=1.2.3 -->
     <ProductVersion Condition="'$(ProductVersion)' == ''">2.2.1</ProductVersion>
+    <!-- Full version for the app's InformationalVersion, set by CI from the tag
+         (for example 2.3.0-beta.1 while ProductVersion is 2.3.0, because MSI
+         versions must be numeric). Empty = the version in TrayLight.csproj. -->
+    <TrayLightPublishArgs Condition="'$(TrayLightInformationalVersion)' != ''">-p:InformationalVersion=$(TrayLightInformationalVersion)</TrayLightPublishArgs>
     <TrayLightProject>$(MSBuildThisFileDirectory)..\TrayLight\TrayLight.csproj</TrayLightProject>
     <TrayLightPublishDir>$(MSBuildThisFileDirectory)obj\$(Configuration)\publish</TrayLightPublishDir>
     <BundledLogoSource>$(MSBuildThisFileDirectory)..\TrayLight\Assets\logo.png</BundledLogoSource>
     <BundleLogo Condition="Exists('$(BundledLogoSource)')">1</BundleLogo>
     <BundleLogo Condition="'$(BundleLogo)' == ''">0</BundleLogo>
+    <!-- ICE61 warns that MajorUpgrade also removes the same version. That is
+         intended (AllowSameVersionUpgrades in Package.wxs, beta to final).
+    -->
+    <SuppressIces>ICE61</SuppressIces>
     <DefineConstants>ProductVersion=$(ProductVersion);PublishDir=$(TrayLightPublishDir)\;BundleLogo=$(BundleLogo);BundledLogoSource=$(BundledLogoSource)</DefineConstants>
   </PropertyGroup>
 
@@ -23,7 +31,7 @@
        to harvest. We don't take a regular ProjectReference because we want
        publish output (with all transitive deps) instead of build output. -->
   <Target Name="PublishTrayLight" BeforeTargets="BeforeBuild">
-    <Exec Command="dotnet publish &quot;$(TrayLightProject)&quot; -c $(Configuration) -r win-x64 --self-contained true -o &quot;$(TrayLightPublishDir)&quot;" />
+    <Exec Command="dotnet publish &quot;$(TrayLightProject)&quot; -c $(Configuration) -r win-x64 --self-contained true -o &quot;$(TrayLightPublishDir)&quot; $(TrayLightPublishArgs)" />
   </Target>
 
 </Project>

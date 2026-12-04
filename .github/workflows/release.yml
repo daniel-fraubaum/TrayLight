@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version (e.g. 1.1.0)'
+        description: 'Version (e.g. 1.1.0 or 1.1.0-beta.1)'
         required: true
         default: '1.1.0'
 
@@ -32,12 +32,22 @@ jobs:
         id: ver
         shell: pwsh
         run: |
+          # full_version: tag without the v, e.g. 2.3.0-beta.1 (app and MSI file name)
+          # version:      numeric part, e.g. 2.3.0 (MSI ProductVersion must be numeric)
+          # prerelease:   true when the version has a "-" suffix
           $tag = '${{ github.ref_name }}'
-          if ($tag -like 'v*') { $v = $tag.Substring(1) }
-          elseif ('${{ github.event.inputs.version }}') { $v = '${{ github.event.inputs.version }}' }
-          else { $v = '0.0.0' }
-          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-          Write-Host "Version: $v"
+          if ($tag -like 'v*') { $full = $tag.Substring(1) }
+          elseif ('${{ github.event.inputs.version }}') { $full = '${{ github.event.inputs.version }}' }
+          else { $full = '0.0.0' }
+          if ($full -notmatch '^(\d+\.\d+\.\d+)(-[0-9A-Za-z][0-9A-Za-z.-]*)?$') {
+            throw "Version '$full' is not x.y.z or x.y.z-suffix (for example 2.3.0 or 2.3.0-beta.1)"
+          }
+          $numeric = $Matches[1]
+          $prerelease = if ($Matches[2]) { 'true' } else { 'false' }
+          "version=$numeric" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "full_version=$full" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "prerelease=$prerelease" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Version: $full (MSI ProductVersion $numeric, prerelease: $prerelease)"
 
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
@@ -51,13 +61,13 @@ jobs:
         run: dotnet test tests/TrayLight.Tests/TrayLight.Tests.csproj -c Release
 
       - name: Build MSI
-        run: dotnet build src/TrayLight.Installer/TrayLight.Installer.wixproj -c Release -p:ProductVersion=${{ steps.ver.outputs.version }}
+        run: dotnet build src/TrayLight.Installer/TrayLight.Installer.wixproj -c Release -p:ProductVersion=${{ steps.ver.outputs.version }} -p:TrayLightInformationalVersion=${{ steps.ver.outputs.full_version }}
 
       - name: Rename MSI
         shell: pwsh
         run: |
           $src = 'src/TrayLight.Installer/bin/x64/Release/TrayLight.msi'
-          $dst = "artifacts/TrayLight-v${{ steps.ver.outputs.version }}.msi"
+          $dst = "artifacts/TrayLight-v${{ steps.ver.outputs.full_version }}.msi"
           New-Item -ItemType Directory -Force -Path artifacts | Out-Null
           Copy-Item $src $dst
           Get-Item $dst | Select Name, Length
@@ -68,6 +78,8 @@ jobs:
         with:
           name: TrayLight ${{ github.ref_name }}
           tag_name: ${{ github.ref_name }}
+          prerelease: ${{ steps.ver.outputs.prerelease == 'true' }}
+          make_latest: ${{ steps.ver.outputs.prerelease == 'true' && 'false' || 'true' }}
           generate_release_notes: true
           files: |
             artifacts/*.msi

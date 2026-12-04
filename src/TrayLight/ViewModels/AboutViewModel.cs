@@ -1,8 +1,8 @@
-using System.Reflection;
 using System.Windows;
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using TrayLight.Helpers;
 using TrayLight.Resources;
 using TrayLight.Services;
 
@@ -32,8 +32,7 @@ public partial class AboutViewModel : ObservableObject
     {
         _dump = dump;
 
-        var asm  = Assembly.GetExecutingAssembly();
-        Version  = asm.GetName().Version?.ToString(3) ?? "0.0.0";
+        Version  = AppVersion.Display;
         // No year in the copyright line so the dialog never looks stale if a
         // build is shipped late in the year or after a quiet period.
         Copyright = $"© {BlogText} - {AuthorName}. All rights reserved.";
