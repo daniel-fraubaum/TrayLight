@@ -4,7 +4,7 @@
 > to device info, IT support shortcuts, and Intune sync — branded for your
 > organization and configured entirely through Group Policy / Intune.
 
-[![Latest release](https://img.shields.io/github/v/release/daniel-fraubaum/TrayLight?include_prereleases&sort=semver)](https://github.com/daniel-fraubaum/TrayLight/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/daniel-fraubaum/TrayLight?sort=semver)](https://github.com/daniel-fraubaum/TrayLight/releases/latest)
 [![Build](https://github.com/daniel-fraubaum/TrayLight/actions/workflows/build.yml/badge.svg)](https://github.com/daniel-fraubaum/TrayLight/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
