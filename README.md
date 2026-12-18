@@ -41,6 +41,10 @@
     tile, its tooltip, the `{{Network}}` placeholder and the copied system info.
 - Up to **6 configurable Quick Action shortcut buttons** (URL / App / Command),
   each with its own title, subtitle, icon and position via ADMX
+- **Configurable clicks on every info tile** via ADMX: open a URL or Windows
+  Settings page, launch an app, or run a PowerShell command, optionally with
+  confirmation. Leave the action type on Built-in to keep existing behavior,
+  including Intune Sync. Device information stays visible.
 - Tile titles and shortcut labels only show their own tooltip when the text is
   actually cut off. Otherwise hovering a tile shows its value tooltip (click to
   copy, sync details, adapter list)

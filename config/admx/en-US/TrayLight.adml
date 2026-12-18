@@ -69,6 +69,10 @@
       <string id="LogLevel_Critical">Critical</string>
 
       <!-- Info items -->
+      <string id="TileAction_Default">Built-in behavior (default)</string>
+      <string id="TileAction_Url">URL / Windows Settings link</string>
+      <string id="TileAction_App">Application</string>
+      <string id="TileAction_Command">PowerShell command</string>
       <string id="Pol_InfoItem_Help">Configure this information tile. Enable the policy to show the tile. Position controls grid order (0-7). Leave Title EMPTY to use the built-in default, which is automatically localized to the Windows display language. Only enter a Title if you want to override the localized default. Icon takes a Segoe Fluent Icons code such as E977.  Multiple languages in Title: start each language with a tag, for example [en]Device[de]Gerät[nl]Apparaat. TrayLight shows the segment for the Windows display language: the exact culture (de-AT) first, then the language (de), then English (en), then the first entry. A value without tags is shown as it is.</string>
       <string id="Pol_InfoItem_WarningTile_Help">Configure this information tile. Enable the policy to show the tile. Position controls grid order (0-7). Leave Title EMPTY to use the built-in default, which is automatically localized to the Windows display language. Only enter a Title if you want to override the localized default. Icon takes a Segoe Fluent Icons code such as E977.  Show notification badge (0 or 1): when 1, a warning from this tile switches the tray icon to the warning icon, shows a warning marker on the tile and sends a warning notification. When 0, the tile stays silent. Default: 1.  Precedence: this value only applies while Behavior, Show notification badges is enabled or not configured. If that policy is disabled, no tile shows warnings, even when this value is 1.  Multiple languages in Title: start each language with a tag, for example [en]Uptime[de]Laufzeit[nl]Uptime. TrayLight shows the segment for the Windows display language: the exact culture (de-AT) first, then the language (de), then English (en), then the first entry. A value without tags is shown as it is.</string>
       <string id="Pol_InfoItem_ComputerName">Tile: Computer name</string>
@@ -135,18 +139,33 @@
         <decimalTextBox refId="InfoItem_ComputerName_Position" defaultValue="0">Position (0 - 7):</decimalTextBox>
         <textBox refId="InfoItem_ComputerName_Title"><label>Title (leave empty for localized default):</label></textBox>
         <textBox refId="InfoItem_ComputerName_Icon"><label>Icon (Segoe Fluent code). Default: E977 = Computer:</label><defaultValue>E977</defaultValue></textBox>
+        <text>Optional click action: Built-in preserves the existing behavior. Custom actions replace it without changing the displayed device information. Actions support {{Placeholders}} and [en]/[nl] language tags. Commands run as the signed-in user, not as administrator.</text>
+        <dropdownList refId="InfoItem_ComputerName_ActionType" defaultItem="0">Click action type:</dropdownList>
+        <textBox refId="InfoItem_ComputerName_Action"><label>Action (URL, executable path, or PowerShell command):</label></textBox>
+        <checkBox refId="InfoItem_ComputerName_RequiresConfirmation" defaultChecked="false">Ask for confirmation before running</checkBox>
+        <textBox refId="InfoItem_ComputerName_ConfirmationMessage"><label>Confirmation message (optional):</label></textBox>
       </presentation>
 
       <presentation id="Pol_InfoItem_OsVersion">
         <decimalTextBox refId="InfoItem_OsVersion_Position" defaultValue="1">Position (0 - 7):</decimalTextBox>
         <textBox refId="InfoItem_OsVersion_Title"><label>Title (leave empty for localized default):</label></textBox>
         <textBox refId="InfoItem_OsVersion_Icon"><label>Icon (Segoe Fluent code). Default: E770 = Windows logo:</label><defaultValue>E770</defaultValue></textBox>
+        <text>Optional click action: Built-in preserves the existing behavior. Custom actions replace it without changing the displayed device information. Actions support {{Placeholders}} and [en]/[nl] language tags. Commands run as the signed-in user, not as administrator.</text>
+        <dropdownList refId="InfoItem_OsVersion_ActionType" defaultItem="0">Click action type:</dropdownList>
+        <textBox refId="InfoItem_OsVersion_Action"><label>Action (URL, executable path, or PowerShell command):</label></textBox>
+        <checkBox refId="InfoItem_OsVersion_RequiresConfirmation" defaultChecked="false">Ask for confirmation before running</checkBox>
+        <textBox refId="InfoItem_OsVersion_ConfirmationMessage"><label>Confirmation message (optional):</label></textBox>
       </presentation>
 
       <presentation id="Pol_InfoItem_LastReboot">
         <decimalTextBox refId="InfoItem_LastReboot_Position" defaultValue="2">Position (0 - 7):</decimalTextBox>
         <textBox refId="InfoItem_LastReboot_Title"><label>Title (leave empty for localized default):</label></textBox>
         <textBox refId="InfoItem_LastReboot_Icon"><label>Icon (Segoe Fluent code). Default: E777 = Clock:</label><defaultValue>E777</defaultValue></textBox>
+        <text>Optional click action: Built-in preserves the existing behavior. Custom actions replace it without changing the displayed device information. Actions support {{Placeholders}} and [en]/[nl] language tags. Commands run as the signed-in user, not as administrator.</text>
+        <dropdownList refId="InfoItem_LastReboot_ActionType" defaultItem="0">Click action type:</dropdownList>
+        <textBox refId="InfoItem_LastReboot_Action"><label>Action (URL, executable path, or PowerShell command):</label></textBox>
+        <checkBox refId="InfoItem_LastReboot_RequiresConfirmation" defaultChecked="false">Ask for confirmation before running</checkBox>
+        <textBox refId="InfoItem_LastReboot_ConfirmationMessage"><label>Confirmation message (optional):</label></textBox>
         <decimalTextBox refId="InfoItem_LastReboot_Badge" defaultValue="1">Show notification badge (0 or 1):</decimalTextBox>
       </presentation>
 
@@ -154,6 +173,11 @@
         <decimalTextBox refId="InfoItem_StorageUsed_Position" defaultValue="3">Position (0 - 7):</decimalTextBox>
         <textBox refId="InfoItem_StorageUsed_Title"><label>Title (leave empty for localized default):</label></textBox>
         <textBox refId="InfoItem_StorageUsed_Icon"><label>Icon (Segoe Fluent code). Default: EDA2 = Hard drive:</label><defaultValue>EDA2</defaultValue></textBox>
+        <text>Optional click action: Built-in preserves the existing behavior. Custom actions replace it without changing the displayed device information. Actions support {{Placeholders}} and [en]/[nl] language tags. Commands run as the signed-in user, not as administrator.</text>
+        <dropdownList refId="InfoItem_StorageUsed_ActionType" defaultItem="0">Click action type:</dropdownList>
+        <textBox refId="InfoItem_StorageUsed_Action"><label>Action (URL, executable path, or PowerShell command):</label></textBox>
+        <checkBox refId="InfoItem_StorageUsed_RequiresConfirmation" defaultChecked="false">Ask for confirmation before running</checkBox>
+        <textBox refId="InfoItem_StorageUsed_ConfirmationMessage"><label>Confirmation message (optional):</label></textBox>
         <decimalTextBox refId="InfoItem_StorageUsed_Badge" defaultValue="1">Show notification badge (0 or 1):</decimalTextBox>
         <decimalTextBox refId="InfoItem_StorageUsed_Limit" defaultValue="90">Warning threshold (% used):</decimalTextBox>
       </presentation>
@@ -162,6 +186,11 @@
         <decimalTextBox refId="InfoItem_NetworkInfo_Position" defaultValue="4">Position (0 - 7):</decimalTextBox>
         <textBox refId="InfoItem_NetworkInfo_Title"><label>Title (leave empty for localized default):</label></textBox>
         <textBox refId="InfoItem_NetworkInfo_Icon"><label>Icon (Segoe Fluent code). Default: E839 = Network:</label><defaultValue>E839</defaultValue></textBox>
+        <text>Optional click action: Built-in preserves the existing behavior. Custom actions replace it without changing the displayed device information. Actions support {{Placeholders}} and [en]/[nl] language tags. Commands run as the signed-in user, not as administrator.</text>
+        <dropdownList refId="InfoItem_NetworkInfo_ActionType" defaultItem="0">Click action type:</dropdownList>
+        <textBox refId="InfoItem_NetworkInfo_Action"><label>Action (URL, executable path, or PowerShell command):</label></textBox>
+        <checkBox refId="InfoItem_NetworkInfo_RequiresConfirmation" defaultChecked="false">Ask for confirmation before running</checkBox>
+        <textBox refId="InfoItem_NetworkInfo_ConfirmationMessage"><label>Confirmation message (optional):</label></textBox>
         <decimalTextBox refId="InfoItem_NetworkInfo_ShowSsid" defaultValue="1">Show WiFi network name (SSID) (0 or 1):</decimalTextBox>
       </presentation>
 
@@ -169,12 +198,22 @@
         <decimalTextBox refId="InfoItem_SerialNumber_Position" defaultValue="4">Position (0 - 7):</decimalTextBox>
         <textBox refId="InfoItem_SerialNumber_Title"><label>Title (leave empty for localized default):</label></textBox>
         <textBox refId="InfoItem_SerialNumber_Icon"><label>Icon (Segoe Fluent code). Default: E950 = Tag/Barcode:</label><defaultValue>E950</defaultValue></textBox>
+        <text>Optional click action: Built-in preserves the existing behavior. Custom actions replace it without changing the displayed device information. Actions support {{Placeholders}} and [en]/[nl] language tags. Commands run as the signed-in user, not as administrator.</text>
+        <dropdownList refId="InfoItem_SerialNumber_ActionType" defaultItem="0">Click action type:</dropdownList>
+        <textBox refId="InfoItem_SerialNumber_Action"><label>Action (URL, executable path, or PowerShell command):</label></textBox>
+        <checkBox refId="InfoItem_SerialNumber_RequiresConfirmation" defaultChecked="false">Ask for confirmation before running</checkBox>
+        <textBox refId="InfoItem_SerialNumber_ConfirmationMessage"><label>Confirmation message (optional):</label></textBox>
       </presentation>
 
       <presentation id="Pol_InfoItem_IntuneSync">
         <decimalTextBox refId="InfoItem_IntuneSync_Position" defaultValue="5">Position (0 - 7):</decimalTextBox>
         <textBox refId="InfoItem_IntuneSync_Title"><label>Title (leave empty for localized default):</label></textBox>
         <textBox refId="InfoItem_IntuneSync_Icon"><label>Icon (Segoe Fluent code). Default: E895 = Sync:</label><defaultValue>E895</defaultValue></textBox>
+        <text>Optional click action: Built-in preserves the existing behavior. Custom actions replace it without changing the displayed device information. Actions support {{Placeholders}} and [en]/[nl] language tags. Commands run as the signed-in user, not as administrator.</text>
+        <dropdownList refId="InfoItem_IntuneSync_ActionType" defaultItem="0">Click action type:</dropdownList>
+        <textBox refId="InfoItem_IntuneSync_Action"><label>Action (URL, executable path, or PowerShell command):</label></textBox>
+        <checkBox refId="InfoItem_IntuneSync_RequiresConfirmation" defaultChecked="false">Ask for confirmation before running</checkBox>
+        <textBox refId="InfoItem_IntuneSync_ConfirmationMessage"><label>Confirmation message (optional):</label></textBox>
       </presentation>
 
       <!-- Shortcut presentations -->

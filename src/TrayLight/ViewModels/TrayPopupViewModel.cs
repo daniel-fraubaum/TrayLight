@@ -320,6 +320,26 @@ public partial class TrayPopupViewModel : ObservableObject, IDisposable
                 break;
         }
 
+        if (cfg.ActionType is ShortcutActionType.Url or ShortcutActionType.App or ShortcutActionType.Command &&
+            !string.IsNullOrWhiteSpace(cfg.Action))
+        {
+            var action = new ShortcutConfig
+            {
+                Title = vm.Title,
+                ActionType = cfg.ActionType.Value,
+                Action = cfg.Action,
+                RequiresConfirmation = cfg.RequiresConfirmation,
+                ConfirmationMessage = cfg.ConfirmationMessage,
+            };
+            vm.ClickCommand = new CommunityToolkit.Mvvm.Input.AsyncRelayCommand(
+                async () => { await _actionExecutor.ExecuteAsync(action); });
+            vm.IsClickable = true;
+            vm.ValueTooltip = vm.ValueTooltip
+                .Replace(Strings.TooltipClickToCopy, string.Empty, StringComparison.Ordinal)
+                .Replace(Strings.TooltipClickToSyncNow, string.Empty, StringComparison.Ordinal)
+                .Trim();
+        }
+
         return vm;
     }
 

@@ -89,6 +89,10 @@ internal static class RegistryConfigurationReader
                 Enabled               = s.GetInt(sub, "Enabled") is { } e ? e != 0 : true,
                 Title                 = Text(s, sub, "Title"),
                 Icon                  = s.GetString(sub, "Icon"),
+                ActionType            = ParseInfoItemActionType(s.GetString(sub, "ActionType")),
+                Action                = Text(s, sub, "Action"),
+                RequiresConfirmation  = s.GetInt(sub, "RequiresConfirmation") is { } r && r != 0,
+                ConfirmationMessage   = Text(s, sub, "ConfirmationMessage"),
                 ShowNotificationBadge = s.GetInt(sub, "ShowNotificationBadge") is { } b ? b != 0 : null,
                 UptimeDaysLimit       = s.GetInt(sub, "UptimeDaysLimit"),
                 StorageLimit          = s.GetInt(sub, "StorageLimit"),
@@ -140,4 +144,9 @@ internal static class RegistryConfigurationReader
 
     private static ShortcutActionType ParseActionType(string? value) =>
         Enum.TryParse<ShortcutActionType>(value, ignoreCase: true, out var t) ? t : ShortcutActionType.Unknown;
+
+    private static ShortcutActionType? ParseInfoItemActionType(string? value) =>
+        string.IsNullOrWhiteSpace(value) || string.Equals(value, "default", StringComparison.OrdinalIgnoreCase)
+            ? null
+            : ParseActionType(value);
 }

@@ -23,5 +23,9 @@ public partial class InfoItemViewModel : ObservableObject
 
     /// <summary>Default click handler — override via <see cref="ClickCommand"/>.</summary>
     [RelayCommand]
-    private void Activate() => ClickCommand?.Execute(this);
+    private void Activate()
+    {
+        if (ClickCommand?.CanExecute(this) == true)
+            ClickCommand.Execute(this);
+    }
 }

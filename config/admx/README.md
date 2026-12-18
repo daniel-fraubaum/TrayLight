@@ -18,6 +18,11 @@ The ADMX template now exposes **every** field listed below — including per-til
 and `StorageUsed` only, and `ShowSsid` on `NetworkInfo`) and full per-shortcut
 configuration.
 
+**Information tile click actions:** the updated app and templates add a
+click-action selector to every tile policy. Deploy the rebuilt app as well as
+importing both updated template files; updating the ADMX alone does not add
+the feature to older app versions.
+
 **Updating from 2.1.x:** version 2.2.0 adds `ShowSsid` to the network tile
 policy, raises `Footer\InfoText` to 4000 and shortcut `Action` to 2048
 characters for multi-language values, and documents the language tags in the
@@ -61,7 +66,7 @@ language tag `[xx]` or `[xx-YY]`:
 ```
 
 Supported values: `Branding\Title`, `Branding\CompanyName`, `Footer\Text`,
-`Footer\InfoText`, `InfoItems\<TypeName>\Title`, `Shortcuts\<n>\Title`,
+`Footer\InfoText`, `InfoItems\<TypeName>\Title`, `Action`, `ConfirmationMessage`, `Shortcuts\<n>\Title`,
 `Subtitle`, `Action`, `ConfirmationMessage` and `SuccessMessage`.
 
 TrayLight shows the segment for the Windows display language: exact culture
@@ -120,6 +125,10 @@ UI; raw OMA-URI values still work and are documented here for reference.
 | `InfoItems\<TypeName>`          | `Position`                  | REG_DWORD | `-1` (hidden) or `0..7`.                                             |
 | `InfoItems\<TypeName>`          | `Title`                     | REG_SZ    | Custom label override.                                               |
 | `InfoItems\<TypeName>`          | `Icon`                      | REG_SZ    | Segoe Fluent Icons code, e.g. `E977`.                                |
+| `InfoItems\<TypeName>`          | `ActionType`                | REG_SZ    | `default` (or absent) preserves built-in clicks; `url`, `app`, or `command` overrides the click action. |
+| `InfoItems\<TypeName>`          | `Action`                    | REG_SZ    | URL, executable path, or PowerShell command. Required for custom actions; ignored for `default`. Supports language tags and `{{Placeholder}}` tokens. |
+| `InfoItems\<TypeName>`          | `RequiresConfirmation`      | REG_DWORD | `1` prompts before the custom action runs; default `0`. |
+| `InfoItems\<TypeName>`          | `ConfirmationMessage`       | REG_SZ    | Optional custom confirmation prompt; supports language tags. |
 | `InfoItems\<TypeName>`          | `ShowNotificationBadge`     | REG_DWORD | `0`/`1`, not set = `1`. Honored only on `LastReboot` and `StorageUsed` (the only tiles that raise warnings), and only while `Behavior\NotifyOnUpdates` is `1` or not set. `0` keeps that tile from switching the tray icon, showing its warning marker and sending a notification. |
 | `InfoItems\StorageUsed`         | `StorageLimit`              | REG_DWORD | Percent threshold for warning (0..100). Default `90`.                |
 | `InfoItems\NetworkInfo`         | `ShowSsid`                  | REG_DWORD | `0`/`1`, not set = `1`. `1` shows the WiFi network name (SSID), read from the `Microsoft-Windows-WLAN-AutoConfig/Operational` event log (no WLAN API, so no location permission and no location prompt). `0` shows just "WiFi" and also leaves the SSID out of the tooltip, the `{{Network}}` placeholder and the copied system info. |
@@ -138,9 +147,44 @@ UI; raw OMA-URI values still work and are documented here for reference.
 registry reader accepts any numeric subkey, so additional slots can be
 pushed via raw Settings Catalog OMA-URI rules if needed.
 
+### Configure clicks on the top information tiles
+
+In Group Policy or Intune's imported administrative templates, open
+**TrayLight > Information Tiles**, enable the relevant tile policy, and set
+its **Click action type** and **Action**. Keep the existing position, title,
+icon and warning settings. This works for all seven tile types, regardless
+of which six your organization displays.
+
+Examples (choose **URL / Windows Settings link**):
+
+| Tile | Action |
+| --- | --- |
+| OS Version | `ms-settings:about` |
+| Last Reboot | `ms-settings:windowsupdate` |
+| Storage | `ms-settings:storagesense` |
+| Network | `ms-settings:network-status` |
+| Serial Number | `https://helpdesk.example.com/device?serial={{SerialNumber}}` |
+
+For **Application**, enter an executable path, such as
+`C:\Windows\System32\msinfo32.exe`. For **PowerShell command**, enter the
+PowerShell code itself. Actions run in the signed-in user's context without
+elevation, using the same execution, placeholder and error-notification
+handling as Quick Actions. Consider enabling confirmation for commands
+that change the device.
+
+Custom actions replace only the click behavior, not the displayed device
+information or warnings. **Built-in behavior (default)** preserves the
+existing copy actions on Computer Name, OS Version and Serial Number,
+Intune's sync action on managed devices, and informational-only behavior on
+the other tiles. Selecting a custom action for Intune replaces sync; choose
+Built-in to keep sync. Switching back to Built-in ignores any saved Action
+text. Policy changes are picked up within the existing one-minute polling
+interval. Invalid custom action types or empty custom actions are rejected;
+the app keeps its last valid configuration.
+
 ### Dynamic placeholders in `Action`
 
-A shortcut `Action` may embed `{{Placeholder}}` tokens that are replaced with
+A shortcut or information-tile `Action` may embed `{{Placeholder}}` tokens that are replaced with
 live device values **at the moment the button is clicked** (not when the policy
 is read), so the data is always current.
 

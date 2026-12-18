@@ -35,6 +35,19 @@ public class InfoItemConfig
     [JsonPropertyName("icon")]
     public string? Icon { get; set; }
 
+    /// <summary>Null keeps the tile's built-in click behavior.</summary>
+    [JsonPropertyName("actionType")]
+    public ShortcutActionType? ActionType { get; set; }
+
+    [JsonPropertyName("action")]
+    public string? Action { get; set; }
+
+    [JsonPropertyName("requiresConfirmation")]
+    public bool RequiresConfirmation { get; set; }
+
+    [JsonPropertyName("confirmationMessage")]
+    public string? ConfirmationMessage { get; set; }
+
     // Type-specific options
     [JsonPropertyName("showNotificationBadge")]
     public bool? ShowNotificationBadge { get; set; }
