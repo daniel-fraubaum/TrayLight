@@ -161,6 +161,13 @@ public class ConfigurationService : IConfigurationService
                 errors.Add($"infoItems[{i}].storageLimit must be in range 0..100 (was {item.StorageLimit}).");
             if (item.UptimeDaysLimit is < 0)
                 errors.Add($"infoItems[{i}].uptimeDaysLimit must be >= 0 (was {item.UptimeDaysLimit}).");
+            if (item.ActionType is { } actionType)
+            {
+                if (actionType is not (ShortcutActionType.Url or ShortcutActionType.App or ShortcutActionType.Command))
+                    errors.Add($"infoItems[{i}].actionType is unknown (expected 'url', 'app' or 'command').");
+                if (string.IsNullOrWhiteSpace(item.Action))
+                    errors.Add($"infoItems[{i}].action must not be empty for a custom click action.");
+            }
         }
 
         for (int i = 0; i < config.Shortcuts.Count; i++)

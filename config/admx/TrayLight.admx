@@ -225,6 +225,18 @@
         <decimal id="InfoItem_ComputerName_Position" valueName="Position"              minValue="0" maxValue="7" />
         <text    id="InfoItem_ComputerName_Title"    valueName="Title" maxLength="1023" />
         <text    id="InfoItem_ComputerName_Icon"     valueName="Icon" maxLength="1023" />
+        <enum id="InfoItem_ComputerName_ActionType" valueName="ActionType">
+          <item displayName="$(string.TileAction_Default)"><value><string>default</string></value></item>
+          <item displayName="$(string.TileAction_Url)"><value><string>url</string></value></item>
+          <item displayName="$(string.TileAction_App)"><value><string>app</string></value></item>
+          <item displayName="$(string.TileAction_Command)"><value><string>command</string></value></item>
+        </enum>
+        <text id="InfoItem_ComputerName_Action" valueName="Action" maxLength="2048" />
+        <boolean id="InfoItem_ComputerName_RequiresConfirmation" valueName="RequiresConfirmation">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
+        <text id="InfoItem_ComputerName_ConfirmationMessage" valueName="ConfirmationMessage" maxLength="1023" />
       </elements>
     </policy>
 
@@ -237,6 +249,18 @@
         <decimal id="InfoItem_OsVersion_Position" valueName="Position"              minValue="0" maxValue="7" />
         <text    id="InfoItem_OsVersion_Title"    valueName="Title" maxLength="1023" />
         <text    id="InfoItem_OsVersion_Icon"     valueName="Icon" maxLength="1023" />
+        <enum id="InfoItem_OsVersion_ActionType" valueName="ActionType">
+          <item displayName="$(string.TileAction_Default)"><value><string>default</string></value></item>
+          <item displayName="$(string.TileAction_Url)"><value><string>url</string></value></item>
+          <item displayName="$(string.TileAction_App)"><value><string>app</string></value></item>
+          <item displayName="$(string.TileAction_Command)"><value><string>command</string></value></item>
+        </enum>
+        <text id="InfoItem_OsVersion_Action" valueName="Action" maxLength="2048" />
+        <boolean id="InfoItem_OsVersion_RequiresConfirmation" valueName="RequiresConfirmation">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
+        <text id="InfoItem_OsVersion_ConfirmationMessage" valueName="ConfirmationMessage" maxLength="1023" />
       </elements>
     </policy>
 
@@ -249,6 +273,18 @@
         <decimal id="InfoItem_LastReboot_Position" valueName="Position"              minValue="0" maxValue="7" />
         <text    id="InfoItem_LastReboot_Title"    valueName="Title" maxLength="1023" />
         <text    id="InfoItem_LastReboot_Icon"     valueName="Icon" maxLength="1023" />
+        <enum id="InfoItem_LastReboot_ActionType" valueName="ActionType">
+          <item displayName="$(string.TileAction_Default)"><value><string>default</string></value></item>
+          <item displayName="$(string.TileAction_Url)"><value><string>url</string></value></item>
+          <item displayName="$(string.TileAction_App)"><value><string>app</string></value></item>
+          <item displayName="$(string.TileAction_Command)"><value><string>command</string></value></item>
+        </enum>
+        <text id="InfoItem_LastReboot_Action" valueName="Action" maxLength="2048" />
+        <boolean id="InfoItem_LastReboot_RequiresConfirmation" valueName="RequiresConfirmation">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
+        <text id="InfoItem_LastReboot_ConfirmationMessage" valueName="ConfirmationMessage" maxLength="1023" />
         <decimal id="InfoItem_LastReboot_Badge"    valueName="ShowNotificationBadge" minValue="0" maxValue="1" />
       </elements>
     </policy>
@@ -262,6 +298,18 @@
         <decimal id="InfoItem_StorageUsed_Position" valueName="Position"              minValue="0" maxValue="7" />
         <text    id="InfoItem_StorageUsed_Title"    valueName="Title" maxLength="1023" />
         <text    id="InfoItem_StorageUsed_Icon"     valueName="Icon" maxLength="1023" />
+        <enum id="InfoItem_StorageUsed_ActionType" valueName="ActionType">
+          <item displayName="$(string.TileAction_Default)"><value><string>default</string></value></item>
+          <item displayName="$(string.TileAction_Url)"><value><string>url</string></value></item>
+          <item displayName="$(string.TileAction_App)"><value><string>app</string></value></item>
+          <item displayName="$(string.TileAction_Command)"><value><string>command</string></value></item>
+        </enum>
+        <text id="InfoItem_StorageUsed_Action" valueName="Action" maxLength="2048" />
+        <boolean id="InfoItem_StorageUsed_RequiresConfirmation" valueName="RequiresConfirmation">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
+        <text id="InfoItem_StorageUsed_ConfirmationMessage" valueName="ConfirmationMessage" maxLength="1023" />
         <decimal id="InfoItem_StorageUsed_Badge"    valueName="ShowNotificationBadge" minValue="0" maxValue="1" />
         <decimal id="InfoItem_StorageUsed_Limit"    valueName="StorageLimit"          minValue="0" maxValue="100" />
       </elements>
@@ -276,6 +324,18 @@
         <decimal id="InfoItem_NetworkInfo_Position" valueName="Position"              minValue="0" maxValue="7" />
         <text    id="InfoItem_NetworkInfo_Title"    valueName="Title" maxLength="1023" />
         <text    id="InfoItem_NetworkInfo_Icon"     valueName="Icon" maxLength="1023" />
+        <enum id="InfoItem_NetworkInfo_ActionType" valueName="ActionType">
+          <item displayName="$(string.TileAction_Default)"><value><string>default</string></value></item>
+          <item displayName="$(string.TileAction_Url)"><value><string>url</string></value></item>
+          <item displayName="$(string.TileAction_App)"><value><string>app</string></value></item>
+          <item displayName="$(string.TileAction_Command)"><value><string>command</string></value></item>
+        </enum>
+        <text id="InfoItem_NetworkInfo_Action" valueName="Action" maxLength="2048" />
+        <boolean id="InfoItem_NetworkInfo_RequiresConfirmation" valueName="RequiresConfirmation">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
+        <text id="InfoItem_NetworkInfo_ConfirmationMessage" valueName="ConfirmationMessage" maxLength="1023" />
         <decimal id="InfoItem_NetworkInfo_ShowSsid" valueName="ShowSsid"              minValue="0" maxValue="1" />
       </elements>
     </policy>
@@ -289,6 +349,18 @@
         <decimal id="InfoItem_SerialNumber_Position" valueName="Position"              minValue="0" maxValue="7" />
         <text    id="InfoItem_SerialNumber_Title"    valueName="Title" maxLength="1023" />
         <text    id="InfoItem_SerialNumber_Icon"     valueName="Icon" maxLength="1023" />
+        <enum id="InfoItem_SerialNumber_ActionType" valueName="ActionType">
+          <item displayName="$(string.TileAction_Default)"><value><string>default</string></value></item>
+          <item displayName="$(string.TileAction_Url)"><value><string>url</string></value></item>
+          <item displayName="$(string.TileAction_App)"><value><string>app</string></value></item>
+          <item displayName="$(string.TileAction_Command)"><value><string>command</string></value></item>
+        </enum>
+        <text id="InfoItem_SerialNumber_Action" valueName="Action" maxLength="2048" />
+        <boolean id="InfoItem_SerialNumber_RequiresConfirmation" valueName="RequiresConfirmation">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
+        <text id="InfoItem_SerialNumber_ConfirmationMessage" valueName="ConfirmationMessage" maxLength="1023" />
       </elements>
     </policy>
 
@@ -301,6 +373,18 @@
         <decimal id="InfoItem_IntuneSync_Position" valueName="Position"              minValue="0" maxValue="7" />
         <text    id="InfoItem_IntuneSync_Title"    valueName="Title" maxLength="1023" />
         <text    id="InfoItem_IntuneSync_Icon"     valueName="Icon" maxLength="1023" />
+        <enum id="InfoItem_IntuneSync_ActionType" valueName="ActionType">
+          <item displayName="$(string.TileAction_Default)"><value><string>default</string></value></item>
+          <item displayName="$(string.TileAction_Url)"><value><string>url</string></value></item>
+          <item displayName="$(string.TileAction_App)"><value><string>app</string></value></item>
+          <item displayName="$(string.TileAction_Command)"><value><string>command</string></value></item>
+        </enum>
+        <text id="InfoItem_IntuneSync_Action" valueName="Action" maxLength="2048" />
+        <boolean id="InfoItem_IntuneSync_RequiresConfirmation" valueName="RequiresConfirmation">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
+        <text id="InfoItem_IntuneSync_ConfirmationMessage" valueName="ConfirmationMessage" maxLength="1023" />
       </elements>
     </policy>
 

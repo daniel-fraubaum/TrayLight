@@ -108,6 +108,24 @@ public class ConfigurationValidationTests
         Assert.Contains(errors, e => e.Contains("actionType", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData(ShortcutActionType.Unknown, "ms-settings:about", "actionType")]
+    [InlineData((ShortcutActionType)99, "ms-settings:about", "actionType")]
+    [InlineData(ShortcutActionType.Url, "", "action")]
+    [InlineData(ShortcutActionType.App, " ", "action")]
+    [InlineData(ShortcutActionType.Command, null, "action")]
+    public void Validate_InvalidInfoItemAction_ReportsError(
+        ShortcutActionType actionType, string? action, string field)
+    {
+        var config = AppConfiguration.CreateDefault();
+        config.InfoItems[0].ActionType = actionType;
+        config.InfoItems[0].Action = action;
+
+        var errors = ConfigurationService.Validate(config);
+
+        Assert.Contains(errors, e => e.StartsWith($"infoItems[0].{field}", StringComparison.Ordinal));
+    }
+
     [Fact]
     public void Validate_ShortcutMissingTitle_ReportsError()
     {

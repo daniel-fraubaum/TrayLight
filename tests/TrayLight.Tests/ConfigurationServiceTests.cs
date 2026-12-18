@@ -170,6 +170,60 @@ public class ConfigurationServiceTests
         Assert.Equal(ShortcutActionType.Url, svc.Current.Shortcuts[0].ActionType);
     }
 
+    [Theory]
+    [InlineData("url", ShortcutActionType.Url)]
+    [InlineData("APP", ShortcutActionType.App)]
+    [InlineData("command", ShortcutActionType.Command)]
+    public void Load_InfoItemClickAction_ReadsActionAndConfirmation(string actionType, ShortcutActionType expected)
+    {
+        var src = new InMemoryRegistrySource()
+            .Set("InfoItems\\OsVersion", "Position", 0)
+            .Set("InfoItems\\OsVersion", "ActionType", actionType)
+            .Set("InfoItems\\OsVersion", "Action", "[en]ms-settings:about")
+            .Set("InfoItems\\OsVersion", "RequiresConfirmation", 1)
+            .Set("InfoItems\\OsVersion", "ConfirmationMessage", "[en]Open settings?");
+        using var svc = new ConfigurationService(src);
+
+        var tile = Assert.Single(svc.Load().InfoItems);
+
+        Assert.Equal(expected, tile.ActionType);
+        Assert.Equal("ms-settings:about", tile.Action);
+        Assert.True(tile.RequiresConfirmation);
+        Assert.Equal("Open settings?", tile.ConfirmationMessage);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("default")]
+    public void Load_InfoItemBuiltInAction_KeepsLegacyConfigurationValid(string? actionType)
+    {
+        var src = new InMemoryRegistrySource().Set("InfoItems\\OsVersion", "Position", 0);
+        if (actionType is not null)
+            src.Set("InfoItems\\OsVersion", "ActionType", actionType);
+        using var svc = new ConfigurationService(src);
+
+        var tile = Assert.Single(svc.Load().InfoItems);
+
+        Assert.Null(tile.ActionType);
+        Assert.Empty(ConfigurationService.Validate(svc.Current));
+    }
+
+    [Fact]
+    public void Load_InvalidInfoItemAction_KeepsLastValidConfiguration()
+    {
+        var src = new InMemoryRegistrySource()
+            .Set("InfoItems\\OsVersion", "Position", 0)
+            .Set("InfoItems\\OsVersion", "ActionType", "url")
+            .Set("InfoItems\\OsVersion", "Action", "ms-settings:about");
+        using var svc = new ConfigurationService(src);
+        var valid = svc.Load();
+
+        src.Set("InfoItems\\OsVersion", "ActionType", "not-a-type");
+
+        Assert.Same(valid, svc.Load());
+    }
+
     [Fact]
     public void Load_RaisesPropertyChangedForCurrentAndLastLoaded()
     {
